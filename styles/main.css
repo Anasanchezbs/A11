@@ -1,0 +1,268 @@
+/* ===========================
+   ROOT VARIABLES
+=========================== */
+:root {
+    --accent-color: #800000;
+    --gradient-color: #f6bb73;
+
+    --light_menu: white;
+    --mid_menu: antiquewhite;
+    --dark_menu: black;
+}
+
+/* ===========================
+   RESET
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   BASE STYLES (MOBILE-FIRST)
+=========================== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(15px + .2vw);
+    width: min(80%, 1024px);
+    line-height: 1.5;
+    margin: auto;
+    border: 2px solid var(--accent-color);
+}
+
+h1, h2, h3, p, ul {
+    padding: .25em 0;
+}
+
+a:hover, a:focus{
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+h1 { font-size: 150%; }
+h2 { font-size: 130%; color: var(--accent-color); }
+h3 { font-size: 105%; }
+ul  { margin-left: 2em; }
+
+/* ===========================
+   HEADER (MOBILE-FIRST)
+=========================== */
+header {
+    text-align: center;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(
+            30deg, var(--gradient-color) 0%, white 30%, white 65%, var(--gradient-color) 100%);
+}
+
+header img {
+    display: none; /* hidden on mobile */
+}
+
+/* ===========================
+   MOBILE-FIRST NAVIGATION
+=========================== */
+.navbar {
+    background-color: var(--accent-color);
+    position: relative;
+    padding: .5em;
+}
+
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Hide checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* Hamburger Button */
+.menu-btn {
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    display: block;
+    padding: .25em .5em;
+}
+
+/* Vertical Mobile Menu */
+.menu {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 40%;
+    display: none;
+    background-color: var(--accent-color);
+}
+
+.menu li a {
+    display: block;
+    padding: 1em;
+    color: var(--light_menu);
+    text-decoration: none;
+    border-bottom: 1px solid var(--mid_menu);
+}
+
+/* Show menu on toggle */
+#menu-toggle:checked ~ .menu {
+    display: block;
+}
+
+/* Submenu Indicators (right arrow) */
+.has-submenu > a::after {
+    content: " ▶";
+    font-size: .8em;
+}
+
+/* Submenu Mobile Version */
+.submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    background-color: var(--accent-color);
+    display: none;
+}
+
+.menu li:hover > .submenu {
+    display: block;
+}
+
+/* ===========================
+   MOBILE-FIRST MAIN CONTENT
+=========================== */
+main {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0 1em 1em;
+}
+
+section {
+    padding-left: .5em;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+aside {
+    padding-right: .5em;
+}
+
+/* Speaker images */
+aside h3 + img {
+    width: clamp(40px, 50%, 75px);
+    border: 4px double var(--accent-color);
+    border-radius: 10px;
+}
+
+/* Featured Speaker Image */
+section img {
+    width: clamp(100px, 50%, 250px);
+    float: right;
+    margin: 0 1em .25em;
+}
+
+blockquote {
+    font-style: italic;
+    padding-left: 1em;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+    background-color: var(--accent-color);
+}
+
+footer p {
+    text-align: center;
+    color: white;
+    padding: 1em 0;
+}
+
+/* ===========================
+   MEDIA QUERY #1 — 2-COLUMN LAYOUT
+=========================== */
+@media (min-width: 700px) {
+
+    main {
+        flex-direction: row;
+    }
+
+    section {
+        flex-basis: 75%;
+        border-bottom: none;
+    }
+
+    aside {
+        flex-basis: 25%;
+    }
+}
+
+/* ===========================
+   MEDIA QUERY #2 — DESKTOP NAVIGATION
+=========================== */
+@media (min-width: 900px) {
+
+    /* Hide hamburger */
+    .menu-btn {
+        display: none;
+    }
+
+    .menu {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        background-color: var(--accent-color);
+    }
+
+    .menu li {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+
+    .menu li a {
+        margin: 0 1px 0;
+        border-bottom: none;
+    }
+
+    /* Horizontal submenu */
+    .submenu {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        width: 100%;
+        display: none;
+    }
+
+    .has-submenu:hover > .submenu {
+        display: block;
+    }
+
+    /* Downward triangle for desktop */
+    .has-submenu > a::after {
+        content: " ▼";
+    }
+}
+
+/* ===========================
+   MEDIA QUERY #3 — HEADER WITH LOGO
+=========================== */
+@media (min-width: 650px) {
+
+    header {
+        text-align: left;
+    }
+
+    header img {
+        display: block;
+        float: left;
+        width: clamp(40px, 15%, 80px);
+        margin: .75em 1em;
+    }
+}
